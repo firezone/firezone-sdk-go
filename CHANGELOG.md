@@ -35,6 +35,9 @@ they will require a new major version.
 
 ### Added
 
+- `PostureVersionLatestWithGrace(days)` builds the `@latest-Nd` value for
+  `PostureFirezoneLastSeenVersion`: the newest Client release published at
+  least `days` ago (0 to 90), so devices have time to update.
 - `EntraAuthProvider.TenantIDs`, `GoogleAuthProvider.WorkspaceDomains`,
   `Actor.DisabledByDirectoryID`, `Group.Type` (with `GroupType` constants),
   and `GroupMember.Email`.
