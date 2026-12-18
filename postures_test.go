@@ -242,6 +242,8 @@ func TestPostureFields_Encoding(t *testing.T) {
 			`{"field":"intune.compliance_state","op":"is_in","value":[]}`},
 		{"version latest", firezone.PostureFirezoneLastSeenVersion.Gte(firezone.PostureVersionLatest),
 			`{"field":"firezone.last_seen_version","op":"gte","value":"@latest"}`},
+		{"version latest with grace", firezone.PostureFirezoneLastSeenVersion.Gte(firezone.PostureVersionLatestWithGrace(7)),
+			`{"field":"firezone.last_seen_version","op":"gte","value":"@latest-7d"}`},
 		{"within last", firezone.PostureIntuneLastSyncAt.WithinLast(24 * time.Hour),
 			`{"field":"intune.last_sync_at","op":"within_last","value":"PT24H"}`},
 		{"within last mixed", firezone.PostureIntuneLastSyncAt.NotWithinLast(90*time.Minute + 30*time.Second),

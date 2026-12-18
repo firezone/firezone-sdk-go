@@ -15,7 +15,7 @@ import (
 //
 //	firezone.PostureIntuneEnrolled.Is(true)
 //	firezone.PostureIntuneComplianceState.IsIn("compliant", "inGracePeriod")
-//	firezone.PostureFirezoneLastSeenVersion.Gte(firezone.PostureVersionLatest)
+//	firezone.PostureFirezoneLastSeenVersion.Gte(firezone.PostureVersionLatestWithGrace(7))
 //	firezone.PostureIntuneLastSyncAt.WithinLast(24 * time.Hour)
 //
 // Every field also has Exists and DoesNotExist, which take no value. A
@@ -38,6 +38,15 @@ func fieldCheck(field string, op PostureOperator, value any) PostureNode {
 // release for the device's platform. The API accepts it only for
 // [PostureFirezoneLastSeenVersion].
 const PostureVersionLatest = "@latest"
+
+// PostureVersionLatestWithGrace is the value that stands for the newest
+// Client release for the device's platform that was published at least
+// days ago, so devices have that many days to update after a release.
+// The API accepts it only for [PostureFirezoneLastSeenVersion], and only
+// with days from 0 to 90.
+func PostureVersionLatestWithGrace(days int) string {
+	return "@latest-" + strconv.Itoa(days) + "d"
+}
 
 // PostureBoolField is a boolean attribute.
 type PostureBoolField string
